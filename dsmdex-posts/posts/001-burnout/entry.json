@@ -1,0 +1,45 @@
+{
+  "number": "001",
+  "motif": "coffee",
+  "hook": "It’s only 6 am",
+  "signs": [
+    "I’m drained before we even open.",
+    "I’ve stopped chatting to regulars.",
+    "I mix up orders I know by heart."
+  ],
+  "condition": "Burnout",
+  "meaning": "Burnout can develop when stress at work goes unresolved for a long time. You may feel exhausted, detached from your job and less able to do it well.",
+  "insight": "For months, this barista has worked the morning rush alone. It used to be a two-person shift.",
+  "context": "Burnout isn’t a medical diagnosis. Depression can also cause exhaustion. A GP can help you work out what’s going on.",
+  "art": "cafe.png",
+  "artAlt": "At dawn, a cup sits under a red espresso machine in an empty café. Takeaway cups are stacked beside it.",
+  "sourceNote": "WHO, Healthdirect Australia and Mayo Clinic cover workplace stress, burnout and support. R U OK? covers checking in privately, listening and following up. See sources.md for the scope and references.",
+  "status": "published",
+  "actions": [
+    {
+      "tag": "Preventing and easing burnout",
+      "title": "What you can do",
+      "first": "Take regular breaks. If you keep missing them, note what gets in the way.",
+      "second": "If it feels safe, ask your manager for a change to your workload or roster.",
+      "quote": "Could we roster a second person for the morning rush?",
+      "art": "pause.png",
+      "artAlt": "A red lunchbox and a folded apron sit on a bench behind the café."
+    },
+    {
+      "tag": "If someone seems burnt out",
+      "title": "How to help",
+      "first": "Check in privately. Ask how they’re going and listen without judging.",
+      "second": "Offer specific help. Let them choose what works and check in again later.",
+      "quote": "I’ve noticed you’ve missed a few breaks. Would it help if I covered the till?",
+      "art": "checkin.png",
+      "artAlt": "At a quiet café table, a barista talks while a colleague listens."
+    }
+  ],
+  "publication": {
+    "date": "2026-12-14",
+    "account": "dsmdex",
+    "permalink": "https://www.instagram.com/p/Dg7bvWWkh9R/",
+    "collaborator": "burntagainagainagainagainagain",
+    "invitationAtPublication": "pending"
+  }
+}

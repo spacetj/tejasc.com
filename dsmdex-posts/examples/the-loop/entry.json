@@ -1,0 +1,18 @@
+{
+  "number": "001",
+  "motif": "key",
+  "hook": "Did I lock it?",
+  "signs": [
+    "An unwanted doubt keeps coming back.",
+    "Checking the lock brings brief relief.",
+    "You go back so often you miss your bus."
+  ],
+  "condition": "Obsessive-compulsive\ndisorder (OCD)",
+  "meaning": "OCD can involve recurring, unwanted thoughts (obsessions), repeated actions or mental rituals (compulsions), or both.",
+  "insight": "A compulsion can be silent. Someone might replay turning the key in their mind to feel certain.",
+  "context": "Checking alone doesn’t mean you have OCD. Clinicians consider distress, time spent and disruption to daily life.",
+  "art": "door.png",
+  "artAlt": "A mint path loops back to the same red door under a crescent moon.",
+  "sourceNote": "See sources.md for the evidence behind this example.",
+  "status": "draft"
+}

@@ -1,0 +1,25 @@
+{
+  "name": "DSMdex",
+  "colours": {
+    "night": "#030539",
+    "ink": "#052343",
+    "paper": "#F6F8FF",
+    "cream": "#FFF5B9",
+    "cyan": "#0DF2FA",
+    "mint": "#ABFBC3",
+    "gold": "#FFEE32",
+    "red": "#E3153D",
+    "coral": "#FF6C78",
+    "cherry": "#790633",
+    "teal": "#003D46",
+    "muted": "#BFCEF7",
+    "line": "#344681"
+  },
+  "support": {
+    "title": "Getting support",
+    "advice": "For more information or advice about your situation, talk to your GP or a qualified mental health professional.",
+    "starter": "Something’s affecting my daily life. Could we talk about what might help?",
+    "limit": "This guide can’t diagnose you.",
+    "artAlt": "Two empty armchairs face each other beside a warmly lit table with two mugs."
+  }
+}
