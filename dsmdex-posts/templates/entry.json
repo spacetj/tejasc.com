@@ -1,0 +1,38 @@
+{
+  "number": "002",
+  "motif": "dots",
+  "hook": "",
+  "signs": [
+    "",
+    "",
+    ""
+  ],
+  "condition": "",
+  "meaning": "",
+  "insight": "",
+  "context": "",
+  "art": "scene.png",
+  "artAlt": "",
+  "sourceNote": "",
+  "status": "draft",
+  "actions": [
+    {
+      "tag": "",
+      "title": "What you can do",
+      "first": "",
+      "second": "",
+      "quote": "",
+      "art": "prevention.png",
+      "artAlt": ""
+    },
+    {
+      "tag": "",
+      "title": "How to help",
+      "first": "",
+      "second": "",
+      "quote": "",
+      "art": "help.png",
+      "artAlt": ""
+    }
+  ]
+}

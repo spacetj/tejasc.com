@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; object-src 'none'; base-uri 'none'">
+<title>DSMdex · Post studio</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#101539;--navy:#030539;--mint:#abfbc3;--muted:#545e79;--line:#d2d9eb;--bg:#f2f5fc;--red:#b11234}
+body{background:var(--bg);font:15px/1.48 -apple-system,BlinkMacSystemFont,Arial,sans-serif;color:var(--ink);margin:0}
+h1,h2,h3,p,figure{margin:0}
+h1{font-size:21px;letter-spacing:-.03em;font-weight:650}h2{font-size:23px;letter-spacing:-.035em}
+header{background:var(--navy);color:white}
+header>div,main{width:min(1660px,95%);margin:auto}
+header>div,.row{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+header>div{padding:17px 0}
+.row.start{justify-content:flex-start}
+#mark{display:block;height:24px;width:139px}
+header h1{padding-left:16px;border-left:1px solid #38437a;color:#fff}
+main{display:grid;grid-template-columns:minmax(314px,360px) minmax(0,1fr);gap:clamp(18px,2.5vw,44px);padding:32px 0 60px}
+aside,details,.source{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+aside{padding:20px}
+details{margin-top:12px}summary{cursor:pointer;list-style:none;padding:17px 20px;font-weight:700;font-size:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:'+';float:right}details[open] summary::after{content:'−'}
+summary b{font:700 13px monospace;color:#2252ad;margin-right:9px}
+.fields{padding:0 20px 22px;display:grid;gap:14px}
+label{display:block;font-weight:640;font-size:14px}
+small,p{font-size:14px;color:var(--muted)}small{display:block;font-weight:400;margin-top:4px}
+textarea,input,select,button{font:inherit;color:inherit}
+input:not([type=checkbox]),select,textarea{margin-top:6px;width:100%;border:1px solid #bcc6df;border-radius:6px;padding:9px 10px;line-height:1.4;font-size:15px;background:white;font-weight:450}
+input[type=file]{padding:7px!important;font-size:13px!important}
+input[type=checkbox]{accent-color:var(--navy);width:17px;height:17px;margin:0}
+textarea{display:block;resize:vertical;min-height:58px}
+button{border:1px solid #bdc8e1;background:white;border-radius:7px;font-weight:640;padding:10px 14px;cursor:pointer;font-size:14px}
+button:hover,button[aria-pressed=true]{background:#e0e9ff;border-color:#8196c1}
+button:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #227fc7;outline-offset:1px}
+button:disabled{opacity:.44;cursor:default}
+button.primary{background:var(--mint);border-color:var(--mint);color:var(--navy)}
+button.primary:hover{background:white}
+button.ink{background:var(--navy);color:white;border-color:var(--navy)}
+button.ink:hover{background:#192663}
+aside .row>label:first-child{width:30%}aside .row>label:nth-child(2){flex:1}
+.switch{display:flex;align-items:center;gap:9px;margin-top:17px}
+#view{position:sticky;top:22px;align-self:start;min-width:0}
+#status{padding:6px 0 16px;font-size:14px;color:var(--muted)}
+#status.error{color:var(--red);font-weight:650}
+#gallery{display:grid;grid-template-columns:repeat(var(--cols,3),minmax(0,1fr));gap:clamp(10px,1.3vw,24px)}
+figure{min-width:0}
+figure .art{position:relative;display:block;aspect-ratio:4/5;background:var(--navy);padding:0;border:0;border-radius:6px;width:100%;cursor:zoom-in;box-shadow:0 5px 16px #10153918;overflow:hidden}
+.art img{display:block;width:100%;height:auto}
+figcaption{padding:12px 0;font-size:15px;font-weight:700}
+.exports{display:flex;gap:7px;flex-wrap:wrap}.exports button{flex:1;padding:8px 6px}
+.source{margin-top:25px;padding:18px 21px;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.source p{margin-top:3px}
+.foot{font-size:13px;margin:18px 0;max-width:78ch}
+dialog{padding:0;background:transparent;overflow:visible;border:0;max-height:100dvh}
+dialog::backdrop{background:#000328dd}
+dialog img{display:block;max-height:86dvh;max-width:92vw;width:auto}
+dialog button{display:block;margin:10px auto}
+@media(min-width:571px) and (max-width:1230px){#gallery{grid-template-columns:repeat(3,minmax(0,1fr))}#view{position:static}}
+@media(max-width:1200px){main{grid-template-columns:314px minmax(0,1fr)}.source{padding:15px}.exports button{min-width:50px}figcaption{font-size:14px}}
+@media(max-width:920px){main{display:flex;flex-direction:column;max-width:745px}#view{position:static;order:-1;width:100%}}
+@media(max-width:570px){main,header>div{width:92%}header h1{font-size:18px}header button{font-size:13px;padding:8px 10px}#gallery{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:15px;padding:3px 3px 14px}figure{flex:0 0 83%;scroll-snap-align:start}.foot{font-size:12px}main{padding-top:20px}.source{margin-top:5px}}
+</style></head>
+<body>
+<header><div>
+<div class="row start"><svg id="mark" viewBox="0 0 52 9" aria-label="DSMdex"></svg><h1>Post studio</h1></div>
+<div class="row"><button id="save-copy" type="button" class="primary">Save editable copy ↓</button></div>
+</div></header>
+<main>
+<form id="editor" autocomplete="off">
+<aside>
+<div class="row"><label>Entry<input id="number" inputmode="numeric" maxlength="3"></label>
+<label>Pixel detail<select id="motif"><option value="coffee">Coffee cup</option><option value="music">Music notes</option><option value="key">Key</option><option value="dots">Conversation</option><option value="spark">Spark</option><option value="moon">Moon</option><option value="heart">Heart</option></select></label></div>
+<label class="switch"><input id="branded" type="checkbox">Use the DSMdex name and scanner</label>
+</aside>
+<details open><summary><b>01</b>The experience</summary><div class="fields">
+<label>Opening question or phrase<input id="hook"><small>One short line. Leave the topic for slide 2.</small></label>
+<label>What someone notices<input id="sign0"></label>
+<label>What happens next<input id="sign1"></label>
+<label>Impact on daily life<input id="sign2"></label>
+<label>Replace the scene<input type="file" id="art" accept="image/png,image/jpeg,image/webp"><small>Choose a wide image, about 2.2 × 1. The scene stays on this device.</small></label>
+<label>Describe the scene for alt text<textarea id="artAlt" rows="3"></textarea></label>
+</div></details>
+<details><summary><b>02</b>The explanation</summary><div class="fields">
+<label>Topic name<textarea id="condition" rows="2"></textarea><small>Use a line break for a long name.</small></label>
+<label>What it can involve<textarea id="meaning" rows="5"></textarea></label>
+<label>What someone might miss<textarea id="insight" rows="4"></textarea></label>
+<label>Why this example alone can’t diagnose<textarea id="context" rows="5"></textarea></label>
+</div></details>
+<details id="support-section"><summary><b id="support-num">03</b>Getting support</summary><div class="fields">
+<p>This slide stays consistent across the series. Check local care options for your audience.</p>
+<label>Support message<textarea id="advice" rows="5"></textarea></label>
+<label>Conversation starter<textarea id="starter" rows="4"></textarea></label>
+</div></details>
+<details><summary>Caption and sources</summary><div class="fields">
+<label>Caption<textarea id="caption" rows="18"></textarea></label>
+<label>Source notes for your draft<textarea id="sourceNote" rows="4"></textarea><small>Keep a source, date and review record for every new entry.</small></label>
+</div></details>
+</form>
+<section id="view">
+<div class="row"><h2 id="entry-label">Carousel preview</h2><p>1080 × 1350 px &nbsp; · &nbsp; 4:5</p></div>
+<div role="status" id="status"></div>
+<div id="gallery"></div>
+<div class="source"><div><strong>Writing and accessibility</strong><p>Alt text follows your edits. Update the caption and sources separately.</p></div>
+<div class="row"><button id="notes">Text ↓</button><button id="json">Entry JSON ↓</button></div></div>
+<p class="foot">This editor works offline. Click a slide to inspect it. Save a copy to keep your work, including the illustration. Before sharing, check the facts, sources, artwork rights and brand. The DSMdex name and scanner have no legal clearance.</p>
+</section>
+</main>
+<dialog id="detail"><img id="large" alt=""><button id="close" type="button">Close</button></dialog>
+<script id="seed" type="application/json">%%DATA%%</script>
+<script>
+%%FONT%%
+</script>
+<script>
+%%LAYOUT%%
+</script>
+<script>
+'use strict'
+const $=id=>document.getElementById(id)
+const template='<!doctype html>\n'+document.documentElement.outerHTML
+const state=JSON.parse($('seed').textContent)
+const data=state.entry
+// A new editable copy never inherits the live publication record.
+if(data.publication){delete data.publication;data.status='draft'}
+const fields=['number','hook','condition','meaning','insight','context','motif','artAlt','sourceNote']
+const bind=(key,obj,k=key)=>{const f=$(key);f.value=obj[k]||'';f.addEventListener('input',()=>{obj[k]=f.value;queue()})}
+fields.forEach(k=>bind(k,data))
+for(let i=0;i<3;i++)bind('sign'+i,data.signs,i)
+bind('caption',state)
+for(const k of ['advice','starter'])bind(k,state.style.support)
+$('branded').checked=state.branded
+$('branded').onchange=()=>{state.branded=$('branded').checked;queue()}
+$('editor').onsubmit=e=>e.preventDefault()
+const small=window.matchMedia('(max-width:570px)')
+const mark=(t,x,c)=>'<path fill="'+c+'" transform="translate('+x+' 0)" d="'+DexPixel(t,1,true).d+'"/>'
+$('mark').innerHTML=mark('DSM',0,state.style.colours.cream)+mark('dex',26,state.style.colours.cyan)
+let svgs=[],urls=[],pending=false,valid=false
+const names=['Experience','Explanation',...(data.actions?['Prevention','Helping others']:[]),'Support']
+$('gallery').style.setProperty('--cols',names.length)
+$('support-num').textContent='0'+names.length
+for(const [i,a] of (data.actions||[]).entries()){
+  const key='scene'+i
+  const panel=document.createElement('details')
+  panel.innerHTML='<summary><b>0'+(3+i)+'</b>'+names[2+i]+'</summary><div class="fields"></div>'
+  $('support-section').before(panel)
+  for(const [k,label] of Object.entries({tag:'Section',title:'Heading',first:'First action',second:'Second action',quote:'Example of what to say',art:'Replace the scene (2.7 × 1)',artAlt:'Scene description'})){
+    const l=document.createElement('label'),id=key+k
+    l.textContent=label
+    const el=document.createElement(k==='art'||k==='tag'||k==='title'?'input':'textarea')
+    el.id=id;l.append(el);panel.querySelector('.fields').append(l)
+    if(k==='art'){el.type='file';el.accept='image/png,image/jpeg,image/webp';el.onchange=ev=>replacePicture(ev,key,a,key+'artAlt',2.7)}
+    else bind(id,a,k)
+  }
+}
+const safeName=()=>String(data.number).replace(/\D/g,'').slice(0,3)||'draft'
+function save(blob,filename) {
+  const a=document.createElement('a')
+  const url=URL.createObjectURL(blob)
+  a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove()
+  setTimeout(()=>URL.revokeObjectURL(url),30000)
+}
+function err(message) {
+  $('status').textContent=message
+  $('status').className='error'
+}
+function toggleExports(enable) {
+  valid=enable
+  document.querySelectorAll('.exports button,#notes,#json,.art').forEach(b=>b.disabled=!enable)
+}
+function requireFits() {
+  const {support}=state.style
+  if(!support.advice.trim()||!support.starter.trim()) throw Error('Complete the support message and conversation starter.')
+}
+function queue() {
+  toggleExports(false)
+  if(pending) return
+  pending=true;requestAnimationFrame(()=>{pending=false;refresh()})
+}
+function refresh() {
+  try{
+    requireFits()
+    const pages=DexLayout.deck(data,state.style,state.images,state.branded)
+    const labels=DexLayout.altTexts(data,state.style.support)
+    const next=pages.map(s=>URL.createObjectURL(new Blob([s],{type:'image/svg+xml;charset=utf-8'})))
+    const old=urls
+    svgs=pages;urls=next
+    for(let i=0;i<names.length;i++){
+      const img=$('p'+i);img.alt=labels[i];img.src=next[i]
+    }
+    old.forEach(v=>URL.revokeObjectURL(v))
+    $('entry-label').textContent='Entry '+data.number
+    $('status').textContent=small.matches?'Swipe through the draft. Tap a slide to enlarge it.':'All '+names.length+' slides fit. Select a preview to enlarge it.'
+    $('status').className=''
+    toggleExports(true)
+  }catch(e){toggleExports(false);err(e.message+' The last valid preview stays on screen.')}
+}
+function show(i) {
+  if(!valid) return
+  $('large').src=urls[i];$('large').alt=$('p'+i).alt
+  $('detail').showModal()
+}
+$('close').onclick=()=>$('detail').close()
+$('detail').onclick=ev=>{if(ev.target===$('detail'))$('detail').close()}
+async function exportPNG(i) {
+  if(!valid) return
+  const page=$('p'+i),version=urls[i]
+  try{
+    await page.decode()
+    if(!valid||urls[i]!==version)return
+    const canvas=document.createElement('canvas')
+    canvas.width=1080;canvas.height=1350
+    canvas.getContext('2d').drawImage(page,0,0)
+    const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'))
+    if(!blob)throw Error('PNG conversion failed.')
+    save(blob,safeName()+'-0'+(i+1)+'-'+names[i].toLowerCase()+'.png')
+  }catch(e){err('PNG export was unavailable. Try the SVG or the local renderer.')}
+}
+for(let i=0;i<names.length;i++){
+  const fig=document.createElement('figure')
+  fig.innerHTML='<button type="button" class="art" aria-label="Enlarge slide '+(i+1)+'"><img id="p'+i+'" width="1080" height="1350" alt=""></button><figcaption>0'+(i+1)+' &nbsp;'+names[i]+'</figcaption><div class="exports"><button class="ink" aria-label="Download slide '+(i+1)+' as PNG">PNG ↓</button><button aria-label="Download slide '+(i+1)+' as SVG">SVG ↓</button></div>'
+  $('gallery').append(fig)
+  const [zoom,png,svg]=fig.querySelectorAll('button')
+  zoom.onclick=()=>show(i);png.onclick=()=>exportPNG(i)
+  svg.onclick=()=>save(new Blob([svgs[i]],{type:'image/svg+xml'}),safeName()+'-0'+(i+1)+'.svg')
+}
+$('art').onchange=ev=>replacePicture(ev,'art',data,'artAlt',2.2)
+function replacePicture(ev,key,item,desc,ideal){
+  const file=ev.target.files[0]
+  if(!file)return
+  if(!['image/png','image/jpeg','image/webp'].includes(file.type)){err('Choose a PNG, JPEG or WebP file.');return}
+  const reader=new FileReader()
+  reader.onload=async()=>{
+    try{
+      const test=new Image();test.src=reader.result;await test.decode()
+      const ratio=test.naturalWidth/test.naturalHeight
+      state.images[key]=reader.result;item.art=file.name;item.artAlt='';$(desc).value=''
+      toggleExports(false)
+      err((Math.abs(ratio-ideal)>.2?'The new scene will be centre cropped. ':'')+'Describe the new scene to update the preview.')
+      $(desc).focus()
+    }catch{err('Unable to read that artwork. Select another file.')}
+  }
+  reader.onerror=()=>err('Unable to open that file.')
+  reader.readAsDataURL(file)
+}
+$('save-copy').onclick=()=>{
+  const json=JSON.stringify(state).replaceAll('<','\\u003c')
+  const page=template.replace(/(<script id="seed"[^>]*>)[\s\S]*?(<\/script>)/,(_,a,b)=>a+json+b)
+  save(new Blob([page],{type:'text/html;charset=utf-8'}),'entry-'+safeName()+'-studio.html')
+}
+$('json').onclick=()=>save(new Blob([JSON.stringify(data,null,2)+'\n'],{type:'application/json'}),'entry.json')
+$('notes').onclick=()=>{
+  const alt=DexLayout.altTexts(data,state.style.support).map((s,i)=>'Slide '+(i+1)+'\n'+s).join('\n\n')
+  save(new Blob([state.caption+'\n\nALT TEXT\n\n'+alt+'\n'],{type:'text/plain;charset=utf-8'}),safeName()+'-copy.txt')
+}
+refresh()
+</script></body></html>
